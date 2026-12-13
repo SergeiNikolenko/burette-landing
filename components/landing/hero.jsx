@@ -17,7 +17,7 @@ export default function Hero() {
           See the molecule.
         </h1>
         <p className="hero-description">
-          Preview molecular files in Finder on Mac. Open Burette on macOS, Windows, and Linux to compare, edit, and export.
+          Preview molecules in Finder on Mac. Open related files in compact tabs, compare structures side by side, and export a figure.
         </p>
         <div className="hero-actions">
           <PlatformDownloadButton source="hero" location="hero" />

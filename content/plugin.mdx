@@ -5,12 +5,10 @@ description: Use the public Burette molecular workspace through its hosted MCP e
 
 # Burette Plugin and MCP
 
-Burette has two complementary plugin surfaces:
+Choose **Burette Cloud** in Codex to inspect a public PDB entry or an attachment. The [desktop installation](#install-the-local-plugin) also lets you open files from your computer in the same chat.
 
-- A public hosted plugin that opens supported molecular results directly in the real Burette browser workspace.
-- A local Codex plugin that opens molecular files in an inline chat workspace and supports local viewer or desktop sessions.
-
-Both implementations live in the [main Burette repository](https://github.com/SergeiNikolenko/Burette). There is no separate plugin source repository.
+- For a public example, ask “Open PDB 1HTB and focus on NAD.”
+- For a local file, select a structure or Story on your computer and ask Codex to open it with the local viewer. The viewer reads the file on your device. Your chat and tool context still follow your host’s data policy.
 
 ## Public hosted plugin
 
@@ -20,21 +18,20 @@ The production MCP endpoint is:
 https://burette-plugin.vercel.app/mcp
 ```
 
-It exposes five tools:
+### Work with structures and collections
 
-```text
-preview_molecular_file
-preview_pdb_structure
-render_molecular_scene
-open_molecular_editor
-control_molecular_editor
-```
+- Open a public entry with `preview_pdb_structure` or an authorized attachment with `preview_molecular_file`. Use `render_molecular_scene` to focus on a ligand or adjust the camera.
+- Use `preview_molecule_grid` to browse a collection and inspect its properties.
+- Use `preview_docking_poses` to compare precomputed poses against a receptor. Select an individual pose or overlay them with **All**. This view does not compute docking scores.
+- Use `open_molecular_editor` and `control_molecular_editor` to sketch, revise, and export a molecule.
+
+### Supported inputs
 
 `preview_molecular_file` accepts one ChatGPT-authorized PDB, ENT, PDBQT, CIF, mmCIF, SDF, SD, XYZ, or extended XYZ attachment. `preview_pdb_structure` retrieves one public RCSB Protein Data Bank entry by its four-character PDB ID. `render_molecular_scene` applies up to eight bounded selection, focus, camera, or component-visibility actions to one of those sources. These three structure tools are read-only.
 
 `open_molecular_editor` creates an isolated editor and can seed one bounded KET, MOL, RXN, or SMILES structure. `control_molecular_editor` applies revision-checked edit or export actions. Hosted editor state is process-local and ephemeral; it does not write a local file or a shared public workspace.
 
-The three structure tools return bounded composition data and open the real Burette viewer with its toolbar, sequence and selection controls, measurements, representations, camera controls, and molecular inspector. The editor tools return a bounded editor snapshot and editor widget. The deployment root redirects back to this documentation; it is not a separate viewer product.
+The structure viewer includes sequence and selection controls, measurements, representations, camera controls, and a molecular inspector. Available tools depend on the host. Use its tool list for the full set of commands.
 
 The public domain hosts the MCP service and widget assets. After the MCP server returns a tool result and UI template, ChatGPT renders the Burette component inside an isolated iframe on the user's device, where WebGL and Mol* use that device's CPU and GPU. State belongs to that chat widget; there is no shared protein or shared Burette workspace between users.
 
@@ -76,9 +73,7 @@ Do not send credentials, protected health information, export-controlled structu
 
 ## Local Codex workspace plugin
 
-The local plugin connects Codex to the same molecular workspace used by the macOS app. It combines focused workflow skills with a typed local stdio MCP server.
-
-Use this path for files on the same Mac. The inline viewer opens inside the chat; opening a browser workspace or controlling the installed desktop app is a separate mode. Local workspace operations do not use the public hosted attachment service. Your agent host still handles the conversation and tool context under its own data policy.
+The desktop package adds a local viewer to Burette Cloud in Codex. Open an inline view for a quick inspection, or ask for the desktop workspace when you need the full application. Local viewer operations do not use the hosted attachment service.
 
 ### What local Codex can do
 
@@ -89,6 +84,35 @@ Use this path for files on the same Mac. The inline viewer opens inside the chat
 - Sketch and edit small molecules through the typed editor facade.
 - Render bounded markdown, tables, charts, and molecular reports beside the workspace.
 - Keep local-file provenance explicit without exposing an arbitrary shell or unrestricted file-access tool.
+
+### Explore motion inside a Story
+
+Open one self-contained MolViewSpec Story (`.mvsx`) to follow a comparison from
+the overview to a labelled detail. Open the Story panel to keep the caption
+beside the scene. In tall cards it moves below the model. The step menu stays
+available without repeating the caption over the structure.
+
+On a step with one multi-frame model, pause the Story and choose **Play frames**
+to watch the movement. Drag the slider to inspect one frame. **Next** advances
+to the next scene. **Previous** returns to the starting frame of the motion
+step. Choose a playback speed from **0.1 to 60 fps** by typing a value or
+dragging the speed field. That choice stays with the viewer as you change steps.
+**Play Story** moves through the whole explanation.
+
+On steps with two or more structures, the **Pose & Alignment** bar appears
+directly below the Story controls so you can isolate one structure, show **All**,
+toggle **Align**, or open **Alignment options** without leaving the Story. It
+hides automatically on single-structure steps or when Story playback starts.
+Illustrative appearance applies flat, glare-free shading across both molecular
+models and custom 3D shapes, and the **Scene Tree** opens with structure groups
+expanded and inner representations collapsed for quick scanning.
+
+For a figure, include the PNG, JPEG or WebP in the Story archive. Refer to
+it from a step with a Markdown image using its exact archive path.
+Use up to four images totalling 512 KiB per step. Add a short caption, a
+legend and a compact table when they help interpret the view.
+
+For an overlay, open **Alignment options** to see the reference and the RMSD of each file.
 
 ### Inline viewer and session tools
 
@@ -152,7 +176,9 @@ bun scripts/burette-agent.mjs act --session-dir "$SESSION" '{"type":"view_axis",
 
 ### Install the local plugin
 
-Install Git, Bun, and Codex first. Clone the main repository and run its plugin installer:
+With Burette and Codex installed, open the agent integration panel in Burette and choose **Install command** next to **Codex plugin**. Under **Install in Codex**, copy the command and run it in Terminal with Node.js installed.
+
+If you build from source, install Git, Bun, and Codex and run the repository installer instead.
 
 ```bash
 git clone https://github.com/SergeiNikolenko/Burette.git
@@ -160,11 +186,11 @@ cd Burette
 bun run install:plugin
 ```
 
-Restart Codex after installation, then mention `@Burette` or select Burette from Plugins. The installer stages and verifies the native widget package pinned in `config/native-widget.json`, then installs it through the `burette-widget` marketplace as `burette@burette-widget`. The staged directory `plugins/burette-native-bundle` is generated; it is not a second source repository. The MCP server is bundled, so the installed plugin does not depend on a separate `node_modules` directory.
+Restart Codex after installation and select **Burette Cloud** in Plugins. Open a new viewer to use updated controls. An existing view keeps the version it loaded when it opened.
 
 ### Why the workspace bridge stays local
 
-Desktop control needs user-selected local molecular files and local Browser or desktop sessions. A Codex-local plugin with a stdio MCP server matches that boundary, while the hosted plugin is intentionally limited to one authorized attachment or one public PDB entry.
+The local server handles files you select on your computer. Hosted previews use public entries or data you explicitly provide to the hosted service.
 
 The MCP layer exposes purpose-built molecular operations. It does not provide arbitrary JavaScript or shell execution. Local HTTP surfaces are token-gated, payloads are bounded, and destructive overwrites or remote-job submission remain outside the plugin contract.
 
