@@ -1,5 +1,7 @@
 # LinkedIn draft
 
-Which part of a molecule does that label refer to? In a Burette Story, hover over a component in Scene to see the structure and its linked callout together. The original chain or residue identifier stays in view.
+You’ve lined up two structures and found the bond you want to check. Which atoms are at either end?
 
-Pause a trajectory on a frame of interest, mark a region and return to that frame to review your comment. The caption can stay open alongside the molecule.
+In a Burette Story, click the bond to see both atom names, residues and chains. The camera stays where you put it. Click a label with a leader line to read the author’s explanation, or hover over a component in Scene to see which label belongs to it.
+
+Press Esc to close the details and keep comparing. If you’re looking at a trajectory, pause on the frame you want to discuss and mark it with a comment.

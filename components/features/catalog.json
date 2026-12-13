@@ -108,7 +108,7 @@
       },
       {
         "title": "Molecular stories",
-        "description": "Match labels to components in Scene, compare aligned structures, or loop a trajectory at 0.1–60 fps. Review comments on the frame you marked.",
+        "description": "Inspect atoms, bonds and linked labels without moving the camera, loop a trajectory at 0.1–60 fps or review comments on a marked frame.",
         "textOnly": true
       }
     ]
