@@ -20,9 +20,9 @@ export default function CodexMcp() {
         </div>
         <div>
           <p>
-            Ask Codex to open a structure or focus on a ligand with the Burette
-            plugin. Inspect the result in the molecular workspace and continue
-            working with the mouse or your next prompt.
+            Ask Burette Cloud to open a public PDB entry or compare docking
+            poses in Codex. With the desktop plugin, open a local Story and
+            play a trajectory one frame at a time.
           </p>
           <Button asChild variant="outline" className="pill-button">
             <Link

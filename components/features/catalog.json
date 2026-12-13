@@ -108,7 +108,7 @@
       },
       {
         "title": "Molecular stories",
-        "description": "Open a MolViewSpec Story and step through its annotated molecular scenes in 3D.",
+        "description": "Play a trajectory at 0.1–60 fps or align structures within a Story step. Keep figures, tables, and captions beside or below the model.",
         "textOnly": true
       }
     ]
@@ -685,7 +685,7 @@
       },
       {
         "title": "Tabs and docks",
-        "description": "Keep structures, tables, text, and inspectors alongside one another.",
+        "description": "Switch between files in compact tabs. Keep a structure in view while you inspect its source or compare a table in a side panel.",
         "screenshot": "/assets/features/shot-tabs-and-docks.webp",
         "screenshotHeight": 660,
         "screenshotWidth": 960,
