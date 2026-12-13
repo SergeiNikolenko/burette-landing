@@ -108,7 +108,7 @@
       },
       {
         "title": "Molecular stories",
-        "description": "Play a trajectory at 0.1–60 fps or align structures within a Story step. Keep figures, tables, and captions beside or below the model.",
+        "description": "Match labels to components in Scene, compare aligned structures, or loop a trajectory at 0.1–60 fps. Review comments on the frame you marked.",
         "textOnly": true
       }
     ]
