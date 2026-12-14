@@ -108,7 +108,7 @@
       },
       {
         "title": "Molecular stories",
-        "description": "Play a trajectory at 0.1–60 fps or align structures within a Story step. Keep figures, tables, and captions beside or below the model.",
+        "description": "Compare poses on the same receptor, pin a label’s explanation or press Space to loop a trajectory and switch smoothing on or off.",
         "textOnly": true
       }
     ]
