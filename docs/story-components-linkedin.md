@@ -4,6 +4,10 @@ How do you compare two views of a binding pocket without having to find it again
 
 In a Burette Story, zoom in on the pocket and use the left and right arrow keys to move between steps. Steps with the same reference structure keep your angle and zoom. Visit a different structure and come back during the same session. Your pocket is still in view.
 
-Click a bond to see both atom names, residues and chains. The camera stays where you put it. Click a label with a leader line to read the author’s explanation, or hover over a component in Scene to see which label belongs to it.
+On a comparison step, use the arrows next to the pose menu to switch poses while keeping the shared receptor in view. Choose All to see the poses together.
 
-Press Esc to close the details and keep comparing. If you’re looking at a trajectory, pause on the frame you want to discuss. Switch steps and come back to the same frame with your smoothing setting intact. Add comments from multiple views to one editable chat draft.
+Hover over a label to preview the author’s explanation. Click to pin the details while you explore, or click a bond to check the atoms at both ends.
+
+On a trajectory step, press Space in the 3D view to start or stop the loop. Playback starts at 30 fps. For small trajectories already in memory, Smooth starts on. Switch it off mid-loop to see the original frames.
+
+Pause on the frame you want to discuss and add comments from multiple views to one editable chat draft.

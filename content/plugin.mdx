@@ -101,19 +101,26 @@ model. From then on, steps that use the same reference structure share your
 latest view. Other structures keep their own framing. When you return to
 a structure in the same session, you’ll see it as you left it.
 
-On a step with one multi-frame model, pause the Story and choose **Loop**
-to watch the movement. Drag the slider to inspect one frame. **Next** advances
-to the next scene. In Auto, **Previous** brings you back to the frame you left,
-with playback paused. Choose a speed from **0.1 to 60 fps** by typing a value or
-dragging the speed field. That choice stays with the viewer as you change steps.
-Choose **Smooth** to compare a smoothed trajectory with the original frames.
-Each motion step remembers whether you turned smoothing on.
-**Play Story** moves through the whole explanation.
+**Play** advances through the Story. To stay on a step with a
+trajectory, pause the Story and choose **Loop**. With the 3D viewer in
+focus, press **Space** to start or stop the loop. Drag the frame slider
+to pause and inspect a single frame.
 
-Click an atom in the 3D view to see its name, residue and chain without
-moving the camera. Click a bond to identify both ends. Click a label with
-a leader line to read its description. If the line points to a single
-identifiable atom, the card also shows that atom’s details.
+Playback starts at **30 fps**. Type a value from **0.1 to 60 fps** or
+drag the speed field. The speed carries across steps and controls how
+fast you watch the motion, independently of the simulation time.
+
+**Smooth** starts on for small trajectories already loaded into memory.
+Toggle it during playback to compare the smoothed motion with the original
+frames. Turn it off to inspect the recorded coordinates. In **Auto**, when
+you revisit a motion step, it opens paused on the frame you left with your
+smoothing choice intact.
+
+Hover over a label with a leader line to preview the author’s explanation,
+if available. Click the label to pin its details while you move the pointer
+away. If the line identifies a single atom, the card includes its details.
+You can also click an atom to check its name, residue and chain, or click
+a bond to identify both ends. The camera stays in place.
 
 Press **Esc**, click empty space or choose **×** to close the card.
 If a click selects or marks a region, leave selection or **Annotate** mode
@@ -125,16 +132,28 @@ camera to that component, double-click the label in **Scene**. The chain or
 residue identifier stays visible beside its name. A label for one residue
 leaves the chain name intact.
 
-Use **Annotate** to mark a region of the current view. Scroll to zoom or hold
-Space to move the camera. Opening and closing the Story panel with the info
-button keeps the current step. Return to the same step and frame to review
-its comments. **Add to chat** puts the notes into an editable draft. Add more
+Use **Annotate** to mark a region of the current view. In this mode, scroll
+to zoom or hold **Space** and drag to move the camera. Opening and closing
+the Story panel with the info button keeps the current step. Return to the
+same step and frame to review its comments.
+
+**Add to chat** puts the notes into an editable draft. Add more
 views or change the text before you send it. Region markers record screen positions.
 
-To compare structures in a static Story step, open **Scene** and choose
-**Show only** on a structure. Its linked labels stay visible. Choose **Restore
-previous visibility** to bring back the comparison. This view resets when you
-change steps. To realign structures, open them together outside the Story.
+Pause on a comparison step. Use the menu below the Story controls to pick
+a pose or structure. The arrows beside that menu change the selection
+within the step. Choose **All** to see the alternatives together, then
+choose **All** again to return to the last selection. When poses share a
+receptor, it stays visible as you switch poses.
+
+When comparing compatible structures, choose **Align** to superpose them.
+Open **Alignment options** to choose the reference, chains and method,
+then check the RMSD for each aligned structure. Burette may hide labels
+attached to structures that move during alignment.
+Click **Aligned** to restore the original positions and labels.
+
+In **Scene**, **Show only** isolates a structure with its linked labels.
+Choose **Restore previous visibility** to bring back the comparison.
 
 Illustrative appearance applies flat, glare-free shading across both molecular
 models and custom 3D shapes, and the **Scene Tree** opens with structure groups
@@ -144,8 +163,6 @@ For a figure, include the PNG, JPEG or WebP in the Story archive. Refer to
 it from a step with a Markdown image using its exact archive path.
 Use up to four images totalling 512 KiB per step. Add a short caption, a
 legend and a compact table when they help interpret the view.
-
-For an overlay, open **Alignment options** to see the reference and the RMSD of each file.
 
 ### Inline viewer and session tools
 
