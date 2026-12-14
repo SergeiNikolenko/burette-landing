@@ -108,7 +108,7 @@
       },
       {
         "title": "Molecular stories",
-        "description": "Compare steps from the same angle with the left and right arrow keys, inspect atoms and bonds or loop a trajectory at 0.1–60 fps.",
+        "description": "Use the arrow keys to compare models from the same angle. Return to a trajectory with your frame and smoothing setting intact.",
         "textOnly": true
       }
     ]
