@@ -152,7 +152,7 @@ then check the RMSD for each aligned structure. Burette may hide labels
 attached to structures that move during alignment.
 Click **Aligned** to restore the original positions and labels.
 
-In **Scene**, **Show only** isolates a structure with its linked labels.
+In **Scene**, **Show only** isolates a structure with its linked labels, and hiding a pose keeps that pose and its linked labels hidden across pose switches, alignment resets, and step revisits until you show it again or choose **Show all**.
 Choose **Restore previous visibility** to bring back the comparison.
 
 Illustrative appearance applies flat, glare-free shading across both molecular
@@ -161,14 +161,14 @@ expanded and inner representations collapsed for quick scanning.
 
 For a figure, include the PNG, JPEG or WebP in the Story archive. Refer to
 it from a step with a Markdown image using its exact archive path.
-Use up to four images totalling 512 KiB per step. Add a short caption, a
-legend and a compact table when they help interpret the view.
+Use up to four images totalling 512 KiB per step. Add a short caption and a
+compact table when they help interpret the view.
 
 ### Inline viewer and session tools
 
 The packaged inline viewer opens with `burette.open_viewer`. Keep its `sessionId` and use `burette.control_inline_viewer` for subsequent actions and files in the same workspace. Repeated opener calls create separate sessions rather than continuing the existing view.
 
-The pinned package supports up to eight files and 16 MiB in one inline session. Available controls include camera movement, representation and colour changes, and supported document actions. Selection context reports what is selected in the viewer; it is not a scientific analysis result.
+The pinned package supports up to 32 files and 32 MiB total (16 MiB per file) in one inline session. Available controls include camera movement, representation and colour changes, and supported document actions. Selection context reports what is selected in the viewer; it is not a scientific analysis result.
 
 Desktop and browser-session tools use their own handles and contracts. Let the installed plugin’s tool schema determine the correct arguments rather than copying a handle between modes. The repository also contains the desktop automation facade for observation, viewer control, the molecular editor, and MolViewSpec Stories.
 
