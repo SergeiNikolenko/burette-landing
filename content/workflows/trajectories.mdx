@@ -33,3 +33,13 @@ A multi-frame structure, such as an optimization's **Open steps** result or a sa
 - **Align** superimposes the frames onto the current frame. When you move to another frame, the others are fitted to it again.
 
 Only the displayed copies move; the coordinates of the structure itself are unchanged. Both settings are kept when you save the scene and restored when you reopen it. Turn **Align** and then **All** off to return to a single frame.
+
+## Compare every sampled pair
+
+Open **Plots → RMSD Matrix**, choose the measured atoms and the fit, and click **Compute matrix**. Fit the backbone and measure the ligand to preserve motion relative to the protein. Fitting the ligand itself instead measures changes in its internal shape. No fit retains rigid motion. Make molecules whole and unwrap periodic jumps before analysis.
+
+Choose a stride for at most 500 sampled frames and 10,000 atom slots across the fit and measurement groups. Hover to inspect a value, then click to overlay the measured atoms of the second frame in orange. **Swap** reverses the comparison. Clear it to return to playback.
+
+![Two frames selected from the 20-frame BIMP example.](/assets/features/science/rmsd-light.webp)
+
+The cutoff groups remaining neighbors around the most connected sample. Each medoid is the member with the lowest total RMSD to its group. Fractions describe sampled frames, not equilibrium populations. Save the matrix and memberships as CSV, the heatmap as PNG, or the measured medoid atoms in their original coordinates as XYZ.

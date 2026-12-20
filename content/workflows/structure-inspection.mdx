@@ -1,0 +1,50 @@
+---
+title: Compare Structures & Residues
+description: Compare predicted structures, inspect aligned chains and map residue measurements with explicit numbering.
+---
+
+# Compare structures and residues
+
+## Compare predictions
+
+Open a model inside the prediction folder, then open **Info → Folding results**. Keep the original folder layout, report and confidence files together. The model selector distinguishes seeds and samples when that information is available. For a CofoldKit v2 report, select an output by its engine and sample; an engine name alone does not guarantee that its proprietary metrics are available.
+
+Choose **Compare with → Compare in 3D**. An alignment describes similarity, not accuracy. A pLDDT profile reports local confidence. A PAE map estimates uncertainty in relative positions. Read the sampling label when a large matrix is reduced for display.
+
+![Sample prediction folder with synthetic scores and a second model selected for comparison.](/assets/features/science/folding-light.webp)
+
+To request an AlphaFold DB model, choose **Database → AlphaFold DB by UniProt ID** or type `af P69905` in the command palette. A fragment ID such as `AF-P69905-F1` also works. This requires network access. Confidence and PAE files may not be available. A failed request does not create a prediction; these controls never run inference.
+
+## Inspect an alignment
+
+Align protein structures in a shared scene and choose **Info → Residue data & alignment**. The reference alignment is built from observed chain sequences, not the internal pairs used by the structural fit. Gaps do not stand for measured atoms. Click a letter to select a residue or a column to select corresponding residues. Switch between the 3D theme, identity, conservation and, after fitting, Cα distance. **Color 3D** applies the displayed colors.
+
+![A selected column of two aligned 1HTB chains.](/assets/features/science/alignment-light.webp)
+
+Export the figure as SVG, the gapped sequences as FASTA or the mapping as CSV. Use the mapping when chain IDs, copies, author numbers and insertion codes matter.
+
+## Map a measurement
+
+In **Residue profile**, choose a target chain and **Import CSV/TSV**. Include a position and a numeric column; chain, insertion code and wild-type residue help verify the match. For a local MaveDB-style table, use single protein substitutions in `hgvs_pro` and a numeric score. This is a file import, not a database query.
+
+Inspect matches, missing sites, the chosen aggregation and any wild-type mismatches. Check the numbering convention and offset rather than forcing a match. A missing measurement is not zero. **Color 3D** applies the mapped values. Export CSV to retain the profile or SVG to share the plot.
+
+![Synthetic substitution scores on 1HTB. These values are illustrative, not experimental data.](/assets/features/science/residue-data-light.webp)
+
+## Orient a structure
+
+Open **Camera** and choose either direction of P1, P2 or P3, ordered by increasing moment of inertia. A selection determines the axes when present. The view uses masses from element symbols. Equivalent moments may not give unique axes. For large scenes select at most 250,000 atoms.
+
+![A view along the first principal axis of a DNA fragment.](/assets/features/science/axes-light.webp)
+
+To actually change coordinates, use **Edit → More actions** on an editable 3D molecule or **Edit geometry → Cartesian** on a single nonperiodic XYZ. **Center and align to principal axes** moves the center of mass to the origin and rotates without reflection. Undo restores the draft.
+
+## Relax a pocket with an external job
+
+Open a prepared single-model PDB and choose **Compute → Minimize pocket**. Choose a non-water ligand, then ligand only or a radius of 2–12 Å based on heavy-atom distances. Choose whole neighboring residues or standard protein side chains. Review the mobile and frozen counts. Resolve partial occupancies and alternate sites first.
+
+**Export OpenMM job** writes a script containing coordinates. Supply your own trusted, parameterized, nonperiodic OpenMM 8 System XML without constraints, virtual sites or massless particles. Verify the particle order against the PDB yourself before using the confirmation flag. Burette cannot infer that order from a matching atom count.
+
+Run `python minimize.py system.xml --confirm-order` outside Burette. Use **Import result** to review the potential energy, residual force, heavy-atom ligand RMSD without fitting and maximum drift of frozen atoms. **Open minimized copy** leaves the original alone. This energy change is not binding affinity.
+
+![Synthetic harmonic control showing the import screen, not a physical force field.](/assets/features/science/pocket-light.webp)
