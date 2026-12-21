@@ -9,9 +9,9 @@ description: Compare predicted structures, inspect aligned chains and map residu
 
 Open a model inside the prediction folder, then open **Info → Folding results**. Keep the original folder layout, report and confidence files together. The model selector distinguishes seeds and samples when that information is available. For a CofoldKit v2 report, select an output by its engine and sample; an engine name alone does not guarantee that its proprietary metrics are available.
 
-Choose **Compare with → Compare in 3D**. An alignment describes similarity, not accuracy. A pLDDT profile reports local confidence. A PAE map estimates uncertainty in relative positions. Read the sampling label when a large matrix is reduced for display.
+Choose **Compare with → Compare in 3D**. When the source model and its aligned comparison are visible side by side, rotate, pan or zoom in either pane. The other follows. Unrelated documents stay independent. An alignment describes similarity, not accuracy. A pLDDT profile reports local confidence. A PAE map estimates uncertainty in relative positions. Read the sampling label when a large matrix is reduced for display.
 
-![Sample prediction folder with synthetic scores and a second model selected for comparison.](/assets/features/science/folding-light.webp)
+![A linked comparison of 1HTB chains A and B from a demonstration report.](/assets/features/science/folding-light.webp)
 
 To request an AlphaFold DB model, choose **Database → AlphaFold DB by UniProt ID** or type `af P69905` in the command palette. A fragment ID such as `AF-P69905-F1` also works. This requires network access. Confidence and PAE files may not be available. A failed request does not create a prediction; these controls never run inference.
 
@@ -33,9 +33,9 @@ Inspect matches, missing sites, the chosen aggregation and any wild-type mismatc
 
 ## Orient a structure
 
-Open **Camera** and choose either direction of P1, P2 or P3, ordered by increasing moment of inertia. A selection determines the axes when present. The view uses masses from element symbols. Equivalent moments may not give unique axes. For large scenes select at most 250,000 atoms.
+Open **Camera → View from** for world axes. Open **Camera → Principal axes** (or **Selection axes** with a selection) and choose either direction of P1, P2 or P3, ordered by increasing moment of inertia. A selection determines the axes when present. The view uses masses from element symbols. Equivalent moments may not give unique axes. For large scenes select at most 250,000 atoms.
 
-![A view along the first principal axis of a DNA fragment.](/assets/features/science/axes-light.webp)
+![The principal axes submenu on a DNA fragment.](/assets/features/science/axes-light.webp)
 
 To actually change coordinates, use **Edit → More actions** on an editable 3D molecule or **Edit geometry → Cartesian** on a single nonperiodic XYZ. **Center and align to principal axes** moves the center of mass to the origin and rotates without reflection. Undo restores the draft.
 

@@ -113,20 +113,20 @@
       },
       {
         "title": "Compare predictions",
-        "description": "Choose a model or seed, check the available confidence scores and align two predictions in one scene.",
+        "description": "Compare two predictions in 3D. Rotate or zoom either pane to follow the same view in both.",
         "screenshot": "/assets/features/science/folding-light.webp",
         "screenshotDark": "/assets/features/science/folding-dark.webp",
         "screenshotWidth": 1440,
-        "screenshotHeight": 1000,
+        "screenshotHeight": 970,
         "captureStatus": "approved"
       },
       {
         "title": "Principal axes",
-        "description": "Look along any principal axis of the structure or selected atoms without changing the coordinates.",
+        "description": "Use Camera → Principal axes to view a structure along any inertia axis. Select atoms to use their axes instead.",
         "screenshot": "/assets/features/science/axes-light.webp",
         "screenshotDark": "/assets/features/science/axes-dark.webp",
         "screenshotWidth": 1440,
-        "screenshotHeight": 900,
+        "screenshotHeight": 970,
         "captureStatus": "approved"
       },
       {
@@ -275,11 +275,11 @@
       },
       {
         "title": "Frame-to-frame RMSD",
-        "description": "Click a cell to compare two frames in 3D, then export the matrix and the representative frames.",
+        "description": "Compare two frames in the current scene style, then export the matrix and representative frames.",
         "screenshot": "/assets/features/science/rmsd-light.webp",
         "screenshotDark": "/assets/features/science/rmsd-dark.webp",
-        "screenshotWidth": 1430,
-        "screenshotHeight": 1040,
+        "screenshotWidth": 1440,
+        "screenshotHeight": 970,
         "captureStatus": "approved"
       }
     ]

@@ -1,13 +1,13 @@
 # LinkedIn drafts — unpublished
 
 ## Prediction comparison
-Which sample are you looking at? Burette keeps the engine, seed and sample visible when a CofoldKit report supplies them. Compare two outputs in one scene, then inspect the confidence data that belong to each model.
+Which sample are you looking at? Burette keeps the engine, seed and sample visible when a CofoldKit report supplies them. Turn either view to inspect two aligned outputs together, then inspect the confidence data that belong to each model.
 
 ## Trajectory matrix
-A single RMSD trace can hide returns to an earlier state. Select two frames in a pairwise map and see the second one in orange. Export the representative coordinates to keep investigating.
+A single RMSD trace can hide returns to an earlier state. Select two frames in a pairwise map and see the second one in orange without losing the illustrative style. Export the representative coordinates to keep investigating.
 
 ## Principal axes
-Looking down a DNA helix should not change the coordinates you received. Burette separates the camera view from a reversible edit that centers and rotates the molecule.
+Looking down a DNA helix should not change the coordinates you received. The new Camera submenus separate world directions from principal axes. Burette separates the camera view from a reversible edit that centers and rotates the molecule.
 
 ## Alignment
 Column 38 in an alignment is not necessarily residue 38. Select a column to locate the corresponding residues in 3D, then save the mapping with author numbering and insertion codes.
