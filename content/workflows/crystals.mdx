@@ -42,3 +42,9 @@ The **Text** tab of a reopened crystal scene shows the crystal source saved in t
 ![The Crystal panel's Export menu for rutile with CIF, POSCAR, Extended XYZ, and CJSON.](/assets/docs/avogadro/crystal-export-menu.webp)
 
 The cell's fractional coordinates are written to 12 decimal places, so a supercell reopens with the same lattice. To write an input file for a periodic CP2K calculation, use **Export input file…**; see [Calculation results](/docs/workflows/calculations#export-an-input-file).
+
+## Resolve alternative sites
+
+When a small-molecule CIF omits its operation table, **Crystal** checks the declared Hall or Hermann–Mauguin symbol and space group number against the cell. If several settings fit, choose explicitly. For declared disorder assemblies, select one group per assembly before choosing **Create ordered cell**. This creates a full-occupancy P1 draft, not a statistical mixture. Undo restores the original alternatives. Unassigned partially occupied sites require correction in the source.
+
+![An explicit choice between alternative sites in a synthetic monoclinic CIF.](/assets/features/science/crystal-light.webp)

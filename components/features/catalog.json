@@ -110,6 +110,33 @@
         "title": "Molecular stories",
         "description": "Play a trajectory at 0.1–60 fps or align structures within a Story step. Keep figures, tables, and captions beside or below the model.",
         "textOnly": true
+      },
+      {
+        "title": "Compare predictions",
+        "description": "Compare two predictions in 3D. Rotate or zoom either pane to follow the same view in both.",
+        "screenshot": "/assets/features/science/folding-light.webp",
+        "screenshotDark": "/assets/features/science/folding-dark.webp",
+        "screenshotWidth": 1440,
+        "screenshotHeight": 970,
+        "captureStatus": "approved"
+      },
+      {
+        "title": "Principal axes",
+        "description": "Use Camera → Principal axes to view a structure along any inertia axis. Select atoms to use their axes instead.",
+        "screenshot": "/assets/features/science/axes-light.webp",
+        "screenshotDark": "/assets/features/science/axes-dark.webp",
+        "screenshotWidth": 1440,
+        "screenshotHeight": 970,
+        "captureStatus": "approved"
+      },
+      {
+        "title": "Crystal alternatives",
+        "description": "Choose a disorder group explicitly before building a fully occupied cell from a small-molecule CIF.",
+        "screenshot": "/assets/features/science/crystal-light.webp",
+        "screenshotDark": "/assets/features/science/crystal-dark.webp",
+        "screenshotWidth": 1440,
+        "screenshotHeight": 900,
+        "captureStatus": "approved"
       }
     ]
   },
@@ -178,6 +205,24 @@
         "screenshotHeight": 852,
         "screenshotWidth": 960,
         "captureStatus": "approved"
+      },
+      {
+        "title": "Sequence alignment",
+        "description": "Select a column to find the corresponding residues in 3D, then export the alignment and its numbering.",
+        "screenshot": "/assets/features/science/alignment-light.webp",
+        "screenshotDark": "/assets/features/science/alignment-dark.webp",
+        "screenshotWidth": 1440,
+        "screenshotHeight": 1000,
+        "captureStatus": "approved"
+      },
+      {
+        "title": "Residue measurements",
+        "description": "Check numbering against the chain before coloring residues by measurements or substitution scores.",
+        "screenshot": "/assets/features/science/residue-data-light.webp",
+        "screenshotDark": "/assets/features/science/residue-data-dark.webp",
+        "screenshotWidth": 1440,
+        "screenshotHeight": 1000,
+        "captureStatus": "approved"
       }
     ]
   },
@@ -226,6 +271,15 @@
         "screenshot": "/assets/features/pose-1.webp",
         "screenshotWidth": 1280,
         "screenshotHeight": 720,
+        "captureStatus": "approved"
+      },
+      {
+        "title": "Frame-to-frame RMSD",
+        "description": "Compare two frames in the current scene style, then export the matrix and representative frames.",
+        "screenshot": "/assets/features/science/rmsd-light.webp",
+        "screenshotDark": "/assets/features/science/rmsd-dark.webp",
+        "screenshotWidth": 1440,
+        "screenshotHeight": 970,
         "captureStatus": "approved"
       }
     ]
@@ -432,6 +486,15 @@
         "title": "Quantitative pose comparison",
         "description": "Align selected 3D structures, inspect their overlap, and compare RMSD and shape scores in the table.",
         "textOnly": true
+      },
+      {
+        "title": "Local pocket relaxation",
+        "description": "Choose the mobile region, export a prepared job and check frozen atoms before opening the result as a copy.",
+        "screenshot": "/assets/features/science/pocket-light.webp",
+        "screenshotDark": "/assets/features/science/pocket-dark.webp",
+        "screenshotWidth": 1440,
+        "screenshotHeight": 900,
+        "captureStatus": "approved"
       }
     ]
   },

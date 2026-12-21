@@ -9,5 +9,6 @@ export default {
   calculations: "Calculation Results",
   builders: "Builders",
   crystals: "Crystal Structures",
+  "structure-inspection": "Compare Structures & Residues",
   trajectories: "Trajectories & Frames",
 };
