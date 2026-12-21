@@ -92,33 +92,83 @@ the overview to a labelled detail. Open the Story panel to keep the caption
 beside the scene. In tall cards it moves below the model. The step menu stays
 available without repeating the caption over the structure.
 
-On a step with one multi-frame model, pause the Story and choose **Play frames**
-to watch the movement. Drag the slider to inspect one frame. **Next** advances
-to the next scene. **Previous** returns to the starting frame of the motion
-step. Choose a playback speed from **0.1 to 60 fps** by typing a value or
-dragging the speed field. That choice stays with the viewer as you change steps.
-**Play Story** moves through the whole explanation.
+With the 3D viewer in focus, press **Left Arrow** for the previous step or
+**Right Arrow** for the next. The shortcuts pause while you type, annotate
+or adjust the frame slider or playback speed.
 
-On steps with two or more structures, the **Pose & Alignment** bar appears
-directly below the Story controls so you can isolate one structure, show **All**,
-toggle **Align**, or open **Alignment options** without leaving the Story. It
-hides automatically on single-structure steps or when Story playback starts.
+Each step starts with the author’s view until you pan, zoom or rotate the
+model. From then on, steps that use the same reference structure share your
+latest view. Other structures keep their own framing. When you return to
+a structure in the same session, you’ll see it as you left it.
+
+**Play** advances through the Story. To stay on a step with a
+trajectory, pause the Story and choose **Loop**. With the 3D viewer in
+focus, press **Space** to start or stop the loop. Drag the frame slider
+to pause and inspect a single frame.
+
+Playback starts at **30 fps**. Type a value from **0.1 to 60 fps** or
+drag the speed field. The speed carries across steps and controls how
+fast you watch the motion, independently of the simulation time.
+
+**Smooth** starts on for small trajectories already loaded into memory.
+Toggle it during playback to compare the smoothed motion with the original
+frames. Turn it off to inspect the recorded coordinates. In **Auto**, when
+you revisit a motion step, it opens paused on the frame you left with your
+smoothing choice intact.
+
+Hover over a label with a leader line to preview the author’s explanation,
+if available. Click the label to pin its details while you move the pointer
+away. If the line identifies a single atom, the card includes its details.
+You can also click an atom to check its name, residue and chain, or click
+a bond to identify both ends. The camera stays in place.
+
+Press **Esc**, click empty space or choose **×** to close the card.
+If a click selects or marks a region, leave selection or **Annotate** mode
+first. Labels that link to another step still take you there.
+
+Open **Scene** to match the names in the figure to the parts of the model.
+Hover over a component to highlight it and its linked label. To move the
+camera to that component, double-click the label in **Scene**. The chain or
+residue identifier stays visible beside its name. A label for one residue
+leaves the chain name intact.
+
+Use **Annotate** to mark a region of the current view. In this mode, scroll
+to zoom or hold **Space** and drag to move the camera. Opening and closing
+the Story panel with the info button keeps the current step. Return to the
+same step and frame to review its comments.
+
+**Add to chat** puts the notes into an editable draft. Add more
+views or change the text before you send it. Region markers record screen positions.
+
+Pause on a comparison step. Use the menu below the Story controls to pick
+a pose or structure. The arrows beside that menu change the selection
+within the step. Choose **All** to see the alternatives together, then
+choose **All** again to return to the last selection. When poses share a
+receptor, it stays visible as you switch poses.
+
+When comparing compatible structures, choose **Align** to superpose them.
+Open **Alignment options** to choose the reference, chains and method,
+then check the RMSD for each aligned structure. Burette may hide labels
+attached to structures that move during alignment.
+Click **Aligned** to restore the original positions and labels.
+
+In **Scene**, **Show only** isolates a structure with its linked labels, and hiding a pose keeps that pose and its linked labels hidden across pose switches, alignment resets, and step revisits until you show it again or choose **Show all**.
+Choose **Restore previous visibility** to bring back the comparison.
+
 Illustrative appearance applies flat, glare-free shading across both molecular
 models and custom 3D shapes, and the **Scene Tree** opens with structure groups
 expanded and inner representations collapsed for quick scanning.
 
 For a figure, include the PNG, JPEG or WebP in the Story archive. Refer to
 it from a step with a Markdown image using its exact archive path.
-Use up to four images totalling 512 KiB per step. Add a short caption, a
-legend and a compact table when they help interpret the view.
-
-For an overlay, open **Alignment options** to see the reference and the RMSD of each file.
+Use up to four images totalling 512 KiB per step. Add a short caption and a
+compact table when they help interpret the view.
 
 ### Inline viewer and session tools
 
 The packaged inline viewer opens with `burette.open_viewer`. Keep its `sessionId` and use `burette.control_inline_viewer` for subsequent actions and files in the same workspace. Repeated opener calls create separate sessions rather than continuing the existing view.
 
-The pinned package supports up to eight files and 16 MiB in one inline session. Available controls include camera movement, representation and colour changes, and supported document actions. Selection context reports what is selected in the viewer; it is not a scientific analysis result.
+The pinned package supports up to 32 files and 32 MiB total (16 MiB per file) in one inline session. Available controls include camera movement, representation and colour changes, and supported document actions. Selection context reports what is selected in the viewer; it is not a scientific analysis result.
 
 Desktop and browser-session tools use their own handles and contracts. Let the installed plugin’s tool schema determine the correct arguments rather than copying a handle between modes. The repository also contains the desktop automation facade for observation, viewer control, the molecular editor, and MolViewSpec Stories.
 

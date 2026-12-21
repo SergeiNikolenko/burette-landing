@@ -15,7 +15,15 @@ The desktop app is the full Burette workspace on **macOS**, **Windows**, and **L
 
 Open a structure and a related file, such as a table of poses. Switch between their tabs to keep each preview open. To see both at once, drag the table tab to the right or bottom dock. The compact tab strip leaves more room for the structure, especially on smaller screens.
 
-For a guided comparison, open a MolViewSpec Story (`.mvsx`). On a step with multiple structures, choose **All** and toggle **Align** to compare their positions. On a step with a trajectory, pause the Story and use **Play frames** to inspect the motion without moving to the next step. See [Story playback and alignment](/docs/plugin#explore-motion-inside-a-story) for the playback controls.
+For a guided comparison, open a MolViewSpec Story (`.mvsx`). With the 3D viewer in focus, press **Left Arrow** to go back one step or **Right Arrow** to go forward. The keys keep their usual roles while you edit a field.
+
+Pan, zoom or rotate to frame the area you want to compare. Steps with the same reference structure share your view for this session. Switch to a different structure and it keeps its own framing. Go back to restore your previous view.
+
+Hover over a linked label to preview its explanation when available. Click to pin the details, or click an atom or bond to inspect it without moving the camera. Close the details with **Esc**, **×** or a click in empty space.
+
+Pause on a comparison step and use the lower menu to choose a pose or structure. The arrows next to the menu cycle through alternatives within that step. Choose **All** to see them together. **Align** and **Alignment options** appear for compatible structures.
+
+On a trajectory step, pause the Story and choose **Loop** or press **Space** in the 3D viewer to start or stop the motion. Playback defaults to **30 fps**. **Smooth** starts on for small trajectories already in memory. Toggle it during playback to see the original frames. See [Story playback and comparisons](/docs/plugin#explore-motion-inside-a-story) for details.
 
 ## Core workflow
 
