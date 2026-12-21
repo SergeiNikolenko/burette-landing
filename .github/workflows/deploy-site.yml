@@ -83,8 +83,7 @@ jobs:
           else
             url="$(vercel deploy --prebuilt)"
           fi
-          url="$(printf "%s
-" "$url" | tail -n 1 | tr -d "")"
+          url="$(echo "$url" | tail -n 1 | tr -d "\r")"
           {
             echo "### Vercel ${{ steps.config.outputs.target }} deployment"
             echo "- URL: $url"
